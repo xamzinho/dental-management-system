@@ -24,13 +24,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmt->execute([$username]);
     $user = $stmt->fetch();
     if (!$user) {
-      throw new RuntimeException('Invalid username or password.');
+      throw new RuntimeException('Incorrect username or password.');
     }
     if (strtolower($user['status'] ?? '') !== 'active' && ($user['status'] ?? '') !== 'Active') {
       throw new RuntimeException('Account is not active.');
     }
     if (!password_verify($password, $user['password'])) {
-      throw new RuntimeException('Invalid username or password.');
+      throw new RuntimeException('Incorrect username or password.');
     }
 
     login_user($pdo, $user, $remember);
@@ -66,7 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
         <button class="btn btn-primary w-100">Sign In</button>
         <div class="d-flex justify-content-between align-items-center small text-secondary mt-3">
-          <a href="#" class="text-secondary">Forgot password?</a>
+          <a href="index.php?page=forgot" class="text-secondary">Forgot password?</a>
           <a href="index.php?page=register" class="text-secondary">Sign up</a>
         </div>
       </form>

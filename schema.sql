@@ -64,6 +64,14 @@ ALTER TABLE users
   ADD CONSTRAINT fk_users_dentist FOREIGN KEY (dentist_id) REFERENCES dentists(dentist_id)
     ON DELETE SET NULL ON UPDATE CASCADE;
 
+-- Password reset tokens (user-provided schema)
+CREATE TABLE IF NOT EXISTS password_resets (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(255) NOT NULL,
+  token VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- -- Users (for future login)
 -- CREATE TABLE IF NOT EXISTS users (
 --   user_id INT AUTO_INCREMENT PRIMARY KEY,

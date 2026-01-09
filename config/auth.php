@@ -94,6 +94,7 @@ function login_user(PDO $pdo, array $user, bool $remember = false) {
     'role' => $user['user_type'] ?? 'User',
     'status' => $user['status'] ?? 'Active',
     'dentist_id' => $user['dentist_id'] ?? null, // optional mapping for doctors
+    'profile_picture' => $user['profile_picture'] ?? null,
   ];
   refresh_session_activity();
 

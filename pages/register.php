@@ -15,9 +15,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $phone = trim($_POST['phone'] ?? '');
   $email = trim($_POST['email'] ?? '');
   $user_type = $_POST['user_type'] ?? '';
-  $status = $_POST['status'] ?? 'Active'; // default to Active if not chosen
+  $status = $_POST['status'] ?? '';
   $picturePath = null;
   $dentistId = isset($_POST['dentist_id']) && $_POST['dentist_id'] !== '' ? (int)$_POST['dentist_id'] : null;
+  $defaultAvatars = [
+    'Admin' => 'assets/img/avatars/admin.svg',
+    'Doctor' => 'assets/img/avatars/doctor.svg',
+    'Receptionist' => 'assets/img/avatars/receptionist.svg',
+  ];
 
   try {
     // Basic validation
@@ -48,7 +53,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
       $dentistId = null;
     }
-    if ($status === '') { $status = 'Active'; }
     if (!in_array($status, ['Active','Inactive'], true)) {
       throw new RuntimeException('Invalid status selected.');
     }
@@ -83,6 +87,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         throw new RuntimeException('Failed to save profile picture.');
       }
       $picturePath = 'uploads/avatars/' . $baseName;
+    }
+    // If no upload, set role-based default avatar if available
+    if (!$picturePath && isset($defaultAvatars[$user_type])) {
+      $picturePath = $defaultAvatars[$user_type];
     }
 
     // Insert user
@@ -184,8 +192,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           <div class="col-md-6">
             <label class="form-label">Status</label>
             <select name="status" class="form-select" required>
-              <option value="Active" <?= (($_POST['status'] ?? 'Active')==='Active')?'selected':''; ?>>Active</option>
-              <option value="Inactive" <?= (($_POST['status'] ?? 'Active')==='Inactive')?'selected':''; ?>>Inactive</option>
+              <option value="" disabled <?= (($_POST['status'] ?? '')==='')?'selected':''; ?>>--select--</option>
+              <option value="Active" <?= (($_POST['status'] ?? '')==='Active')?'selected':''; ?>>Active</option>
+              <option value="Inactive" <?= (($_POST['status'] ?? '')==='Inactive')?'selected':''; ?>>Inactive</option>
             </select>
           </div>
           <div class="col-md-6 d-flex align-items-end justify-content-end gap-2">

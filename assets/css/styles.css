@@ -33,6 +33,27 @@ body {
   overflow-y: auto;
 }
 
+.topbar {
+  background: var(--sidebar-bg);
+  box-shadow: var(--shadow-soft);
+  z-index: 1020;
+}
+
+.topbar .navbar-brand {
+  color: #fff;
+  font-weight: 700;
+}
+
+.topbar .nav-link {
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 600;
+}
+
+.topbar .nav-link:hover,
+.topbar .nav-link:focus {
+  color: #fff;
+}
+
 .sidebar .nav-link {
   color: var(--sidebar-link);
   border-radius: .65rem;
@@ -95,3 +116,40 @@ input:focus, select:focus, textarea:focus {
   box-shadow: 0 0 0 0.15rem rgba(27, 132, 231, 0.15);
 }
 input::placeholder, textarea::placeholder { color: #94a3b8; }
+
+/* (login page styles removed per restore request) */
+
+/* Avatars */
+.avatar {
+  display: inline-block;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.sidebar-userbar {
+  justify-content: center;
+  gap: 12px;
+}
+
+.auth-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 200px;
+  height: 56px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #0f5fa6 0%, #1b84e7 50%, #22c55e 100%);
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.35rem;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.auth-icon:hover {
+  background: linear-gradient(135deg, #0d5596 0%, #1776d6 50%, #1ea44f 100%);
+  transform: translateY(-1px);
+}

@@ -3,7 +3,7 @@ require __DIR__ . '/config/db.php';
 require __DIR__ . '/config/auth.php';
 
 // Determine routing
-$publicPages = ['home', 'login', 'register'];
+$publicPages = ['home', 'login', 'register', 'forgot'];
 $protectedPages = ['dashboard', 'patients', 'appointments', 'dentists', 'payments', 'treatments'];
 $allowed = array_merge($publicPages, $protectedPages);
 
